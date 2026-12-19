@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificate Details</title>
+  <style>
+    :root { --page-background: #ecf0f5; --header-blue: #0380d1; --footer-blue: #0e4d92; --rule: #ced4da; --text: #071e36; }
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body { min-width: 320px; margin: 0; background: var(--page-background); color: var(--text); font-family: Arial, Helvetica, sans-serif; font-size: 16px; }
+    main { padding: 10px 26px 140px; }
+    .certificate-table { width: 100%; border: 1px solid #d4dde4; border-collapse: collapse; background: #fff; box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+    .certificate-table caption { height: 49px; padding: 14px 16px; border-radius: 9px 9px 0 0; background: var(--header-blue); color: #fff; font-size: 17px; font-weight: 700; letter-spacing: .1px; }
+    .certificate-table th, .certificate-table td { height: 48px; padding: 12px 15px; border-bottom: 1px dashed var(--rule); text-align: left; vertical-align: middle; }
+    .certificate-table th { width: 35%; background: #f1f1f1; font-weight: 700; }
+    .certificate-table td { background: rgba(255,255,255,.86); }
+    .certificate-table tr:last-child th, .certificate-table tr:last-child td { border-bottom: 0; }
+    .actions { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .button { display: inline-flex; align-items: center; gap: 6px; min-height: 29px; padding: 6px 13px; border-radius: 10px; box-shadow: inset 0 1px rgba(255,255,255,.25), 0 2px 4px rgba(0,0,0,.18); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 1.3px; line-height: 1; text-decoration: none; }
+    .download { background: #48b95a; } .view { background: #45b9dc; }
+    .button:hover { filter: brightness(.95); } .button:focus-visible { outline: 3px solid #173c60; outline-offset: 2px; }
+    .icon { font-size: 15px; letter-spacing: 0; }
+    footer { position: fixed; right: 0; bottom: 0; left: 0; min-height: 115px; padding: 14px 24px 8px; background: var(--footer-blue); color: #fff; text-align: center; font-size: 13px; }
+    footer h2 { margin: 0 0 10px; font-size: 15px; } footer p { margin: 5px 0; } footer a { color: #e7f100; text-decoration: underline; } footer .commitment { margin-top: 14px; color: #ecf500; font-size: 13px; }
+    @media (max-width: 640px) { main { padding: 10px 10px 190px; } .certificate-table th { width: 43%; } .certificate-table th, .certificate-table td { padding: 10px; font-size: 14px; } .actions { gap: 7px; } .button { padding: 6px 8px; font-size: 12px; letter-spacing: .7px; } footer { min-height: 165px; font-size: 12px; } footer .commitment { margin-top: 9px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <table class="certificate-table">
+      <caption>Certificate Details</caption>
+      <tbody>
+        {% for key, label in [
+          ("name", "Name:"),
+          ("event", "Event:"),
+          ("application_no", "Application No.:"),
+          ("submit_date", "Submit Date:"),
+          ("event_date", "Event Date:"),
+          ("status", "Status:")
+        ] %}
+        <tr><th scope="row">{{ label }}</th><td>{{ certificate[key] }}</td></tr>
+        {% endfor %}
+        <tr>
+          <th scope="row">Action:</th>
+          <td><div class="actions">
+            <a class="button download" href="#download" aria-label="Download certificate"><span class="icon" aria-hidden="true">⇩</span> DOWNLOAD</a>
+            <a class="button view" href="{{ url_for('certificate_preview') }}" aria-label="View demo certificate"><span class="icon" aria-hidden="true">◉</span> VIEW</a>
+          </div></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+  <footer>
+    <h2>Disclaimer</h2>
+    <p><a href="#browsers">Compatible Browsers</a> &emsp;&emsp; Website Content Managed by Municipal Corporation Of Delhi . <a href="#manager">Web Information Manager</a></p>
+    <p>Copyright © 2020 &emsp;&emsp; Designed, Developed and Hosted by <a href="#nic">National Informatics Centre( NIC )</a> , <a href="#meity">Ministry of Electronics &amp; IT (MeitY)</a></p>
+    <p class="commitment">We Are Committed To Serve You Better By Improving The Website On Day-To-Day Basis From The Experiences And Feedback We Receive From You. For That, Maintenance Time Has Been Fixed Up From 11 PM To 12 AM Daily. Inconvenience Regretted.</p>
+  </footer>
+</body>
+</html>

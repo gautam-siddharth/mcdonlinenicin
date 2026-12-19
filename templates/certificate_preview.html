@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Certificate Preview</title>
+  <style>
+    :root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #27333a; background: #f3f5f6; }
+    * { box-sizing: border-box; }
+    body { min-width: 320px; min-height: 100vh; margin: 0; padding: 28px 16px; }
+    main { width: min(440px, 100%); margin: 0 auto; padding: 12px; border: 8px solid #111; border-top: 10px solid #16a8b8; border-bottom: 10px solid #111; background: #fff; }
+    .record { position: relative; overflow: hidden; padding: 22px 24px; border: 1px solid #e1e4e6; border-radius: 14px; box-shadow: 0 1px 8px rgba(0,0,0,.08); }
+    .record::after { position: absolute; top: 48%; left: -14%; width: 128%; transform: rotate(-24deg); color: rgba(180,34,34,.12); content: ""; font-size: clamp(25px, 7vw, 38px); font-weight: 800; letter-spacing: 2px; text-align: center; pointer-events: none; }
+    .notice { margin: 0 0 18px; padding: 10px; border: 2px solid #a32121; color: #a32121; font-size: 13px; font-weight: 800; letter-spacing: .7px; line-height: 1.4; text-align: center; }
+    dl { position: relative; z-index: 1; margin: 0; }
+    .field { padding: 11px 0; border-bottom: 1px dashed #cfd4d7; }
+    .field:last-child { border-bottom: 0; }
+    dt { margin-bottom: 5px; color: #545b60; font-size: 13px; font-weight: 700; }
+    dd { margin: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 1.4; }
+    .back { display: inline-block; margin: 18px 0 0; color: #075b75; font-weight: 700; }
+    .back:focus-visible { outline: 3px solid #173c60; outline-offset: 3px; }
+    @media (max-width: 420px) { body { padding: 16px 10px; } main { padding: 8px; } .record { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="record" aria-label="Fictional demo certificate preview">
+      <!-- <p class="notice">DEMO / TEST ONLY<br>NOT AN OFFICIAL OR VALID CERTIFICATE</p> -->
+      <dl>
+        <div class="field"><dt>Registration No:</dt><dd>{{ certificate.registration_no }}</dd></div>
+        <div class="field"><dt>Name:</dt><dd>{{ certificate.name }}</dd></div>
+        <div class="field"><dt>Gender:</dt><dd>{{ certificate.gender }}</dd></div>
+        <div class="field"><dt>Date Of Birth:</dt><dd>{{ certificate.date_of_birth }}</dd></div>
+        <div class="field"><dt>Name of Mother:</dt><dd>{{ certificate.mother_name }}</dd></div>
+        <div class="field"><dt>Name of Father:</dt><dd>{{ certificate.father_name }}</dd></div>
+        <div class="field"><dt>Place Of Birth:</dt><dd>{{ certificate.place_of_birth }}</dd></div>
+        <div class="field"><dt>Permanent Address:</dt><dd>{{ certificate.permanent_address }}</dd></div>
+        <div class="field"><dt>Date Of Registration:</dt><dd>{{ certificate.date_of_registration }}</dd></div>
+      </dl>
+    </section>
+    <!-- <a class="back" href="{{ url_for('home') }}">Back to certificate details</a> -->
+  </main>
+</body>
+</html>
