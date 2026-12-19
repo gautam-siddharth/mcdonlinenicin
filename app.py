@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, url_for
+from flask import Flask, render_template, render_template_string, request, url_for
 import qrcode
 from pathlib import Path
 from urllib.parse import urlencode
@@ -35,6 +35,11 @@ DEMO_BIRTH_RECORD = {
 @app.route("/")
 def home():
     return render_template("certificate.html", certificate=CERTIFICATE)
+
+@app.route("/index.html")
+def index():
+    template = (BASE_DIR / "index.html").read_text(encoding="utf-8")
+    return render_template_string(template, certificate=CERTIFICATE)
 
 @app.route("/certificate-preview")
 def certificate_preview():
